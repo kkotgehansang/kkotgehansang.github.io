@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>꽃게한상</title>
+  <style>
+    :root {
+      --bg: #FBF5E9;
+      --bg-soft: #F4EAD5;
+      --card: #FFFDF8;
+      --ink: #2A1911;
+      --ink-muted: #6E5447;
+      --red: #C62E1B;
+      --red-deep: #8E1A0E;
+      --orange: #E36B2C;
+      --gold: #CE912B;
+      --gold-light: #E8C067;
+      --border: rgba(142, 74, 30, 0.16);
+      --shadow: 0 12px 32px rgba(68, 28, 12, 0.08);
+      --sticker-bg: #F8EED8;
+      --sticker-ring: #C98B27;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #17110D;
+        --bg-soft: #221913;
+        --card: #261C15;
+        --ink: #F8EFE4;
+        --ink-muted: #C2AFA0;
+        --red: #E84B35;
+        --red-deep: #B52615;
+        --orange: #F28544;
+        --gold: #DDA23E;
+        --gold-light: #F0C674;
+        --border: rgba(232, 192, 103, 0.18);
+        --shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+        --sticker-bg: #F6E9CE;
+        --sticker-ring: #D4962E;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+      padding-bottom: calc(36px + env(safe-area-inset-bottom));
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      height: 60px;
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mini-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--sticker-bg);
+      border: 2.5px solid var(--sticker-ring);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+
+    .brand-mini-name {
+      font-family: 'Black Han Sans', 'Jua', sans-serif;
+      font-size: 21px;
+      letter-spacing: -0.02em;
+      color: var(--red);
+    }
+
+    .nav-links {
+      display: none;
+      gap: 24px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--red);
+    }
+
+    .call-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--red);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(198, 46, 27, 0.28);
+      transition: transform 0.15s ease;
+    }
+
+    .call-pill:active {
+      transform: scale(0.97);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 28px 0 40px;
+      background:
+        radial-gradient(circle at 80% 15%, rgba(227, 107, 44, 0.12), transparent 50%),
+        radial-gradient(circle at 15% 80%, rgba(206, 145, 43, 0.12), transparent 45%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    /* Authentic Sticker Emblem */
+    .sticker-emblem {
+      position: relative;
+      width: 246px;
+      height: 246px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 42%, #FFF9EB 0%, #F5E6C8 100%);
+      border: 9px solid var(--sticker-ring);
+      box-shadow:
+        0 14px 32px rgba(68, 28, 12, 0.18),
+        inset 0 0 0 2px #5A3516;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 16px;
+      color: #4A1C10;
+      user-select: none;
+    }
+
+    .sticker-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 0 8px;
+      margin-bottom: -6px;
+    }
+
+    .sticker-est {
+      font-family: 'Hahmlet', serif;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.15;
+      color: #8C2518;
+      text-align: center;
+    }
+
+    .sticker-seal {
+      border: 1.8px solid #B52418;
+      border-radius: 4px;
+      padding: 2px 4px;
+      font-family: 'Do Hyeon', 'Jua', sans-serif;
+      font-size: 10px;
+      line-height: 1.1;
+      color: #B52418;
+      background: rgba(255, 255, 255, 0.55);
+      text-align: center;
+    }
+
+    .sticker-crab {
+      width: 110px;
+      height: 68px;
+      margin-top: -12px;
+      margin-bottom: 2px;
+    }
+
+    .sticker-title {
+      font-family: 'Black Han Sans', 'Jua', sans-serif;
+      font-size: 40px;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      background: linear-gradient(180deg, #E35D28 0%, #A91D12 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 1.5px 0 rgba(74, 28, 16, 0.25));
+      margin-bottom: 4px;
+    }
+
+    .sticker-sub {
+      font-family: 'Hahmlet', 'Pretendard', serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #5C2818;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    .sticker-phone {
+      font-family: 'Hahmlet', serif;
+      font-size: 15px;
+      font-weight: 800;
+      color: #6B1D14;
+      letter-spacing: 0.03em;
+    }
+
+    .hero-headline {
+      font-family: 'Do Hyeon', 'Jua', sans-serif;
+      font-size: 28px;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-headline span {
+      color: var(--red);
+    }
+
+    .hero-desc {
+      color: var(--ink-muted);
+      font-size: 15px;
+      max-width: 440px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--red) 0%, var(--orange) 100%);
+      color: #fff;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 13px 22px;
+      border-radius: 14px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(198, 46, 27, 0.28);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--card);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 15px;
+      padding: 13px 20px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      cursor: pointer;
+    }
+
+    .hero-photo-wrap {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      aspect-ratio: 1 / 1;
+      max-height: 440px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .hero-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-badge {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      background: rgba(28, 14, 9, 0.78);
+      color: #FFF7EB;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Sections */
+    .section {
+      padding: 40px 0;
+    }
+
+    .section-soft {
+      background: var(--bg-soft);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 26px;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--red);
+      background: rgba(198, 46, 27, 0.1);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-family: 'Do Hyeon', 'Jua', sans-serif;
+      font-size: 26px;
+      line-height: 1.3;
+    }
+
+    /* Promise Cards */
+    .promise-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .promise-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .promise-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: rgba(206, 145, 43, 0.16);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .promise-card h3 {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .promise-card p {
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    /* Interactive Tabs */
+    .tab-bar {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .tab-btn {
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--red);
+      color: #fff;
+      border-color: var(--red);
+      box-shadow: 0 4px 12px rgba(198, 46, 27, 0.25);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .menu-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .menu-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .menu-name {
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .menu-tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(206, 145, 43, 0.18);
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    .menu-desc {
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    .recipe-steps {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .recipe-step {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 18px;
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .step-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--red);
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    /* Launch & Inquiry Box */
+    .inquiry-box {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 24px;
+      padding: 24px 20px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .contact-card {
+      background: var(--bg-soft);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .contact-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      gap: 12px;
+    }
+
+    .contact-label {
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .contact-value {
+      font-weight: 800;
+    }
+
+    .form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    .input-field:focus {
+      outline: none;
+      border-color: var(--red);
+    }
+
+    .notify-status {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--red);
+      min-height: 20px;
+    }
+
+    .edit-prompt-bar {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .edit-prompt-link {
+      display: inline-block;
+      margin-top: 6px;
+      color: var(--red);
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 20px 10px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    /* Wide screen layout */
+    @media (min-width: 768px) {
+      .nav-links {
+        display: flex;
+      }
+
+      .hero {
+        padding: 48px 0 56px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 44px;
+      }
+
+      .hero-copy {
+        align-items: flex-start;
+        text-align: left;
+      }
+
+      .hero-actions {
+        justify-content: flex-start;
+      }
+
+      .hero-headline {
+        font-size: 36px;
+      }
+
+      .promise-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .recipe-steps {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .inquiry-box {
+        grid-template-columns: 1fr 1fr;
+        padding: 32px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand-mini">
+        <span class="brand-mini-badge" aria-hidden="true">
+          <svg width="24" height="20" viewBox="0 0 64 50" fill="none">
+            <path d="M14 14C9 9 9 3 15 4C18 4 20 8 18 12" stroke="#B52418" stroke-width="4" stroke-linecap="round"/>
+            <path d="M50 14C55 9 55 3 49 4C46 4 44 8 46 12" stroke="#B52418" stroke-width="4" stroke-linecap="round"/>
+            <ellipse cx="32" cy="27" rx="18" ry="13" fill="#D4321E"/>
+            <circle cx="26" cy="24" r="2.2" fill="#2A110B"/>
+            <circle cx="38" cy="24" r="2.2" fill="#2A110B"/>
+            <path d="M27 30Q32 34 37 30" stroke="#2A110B" stroke-width="2" stroke-linecap="round"/>
+            <path d="M14 27L6 23M15 32L7 33M17 36L11 41M50 27L58 23M49 32L57 33M47 36L53 41" stroke="#B52418" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-mini-name">꽃게한상</span>
+      </a>
+      <nav class="nav-links" aria-label="주요 메뉴">
+        <a href="#story">브랜드 약속</a>
+        <a href="#menu">메뉴 안내</a>
+        <a href="#contact">출시·문의</a>
+      </nav>
+      <a href="tel:07082859229" class="call-pill">📞 070-8285-9229</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="sticker-emblem" aria-label="꽃게한상 공식 로고">
+            <div class="sticker-top-row">
+              <div class="sticker-est">EST.<br/>2023</div>
+              <div class="sticker-seal">칼칼<br/>맛</div>
+            </div>
+            <svg class="sticker-crab" viewBox="0 0 140 86" fill="none" aria-hidden="true">
+              <!-- Claws -->
+              <path d="M35 28C22 20 18 8 28 6C34 5 39 11 36 18C41 14 48 16 47 22C46 27 40 29 35 28Z" fill="#C92A1B" stroke="#7A140B" stroke-width="2"/>
+              <path d="M105 28C118 20 122 8 112 6C106 5 101 11 104 18C99 14 92 16 93 22C94 27 100 29 105 28Z" fill="#C92A1B" stroke="#7A140B" stroke-width="2"/>
+              <!-- Legs -->
+              <path d="M40 46L18 40L12 46" stroke="#A61F13" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M40 53L18 54L13 62" stroke="#A61F13" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M44 60L25 66L22 75" stroke="#A61F13" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M100 46L122 40L128 46" stroke="#A61F13" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M100 53L122 54L127 62" stroke="#A61F13" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M96 60L115 66L118 75" stroke="#A61F13" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Shell -->
+              <ellipse cx="70" cy="49" rx="33" ry="23" fill="url(#crabGrad)" stroke="#7A140B" stroke-width="2.2"/>
+              <ellipse cx="70" cy="43" rx="22" ry="10" fill="rgba(255,255,255,0.16)"/>
+              <!-- Eyes & Smile -->
+              <circle cx="59" cy="44" r="3.6" fill="#2A110B"/>
+              <circle cx="58" cy="42.8" r="1.1" fill="#FFF"/>
+              <circle cx="81" cy="44" r="3.6" fill="#2A110B"/>
+              <circle cx="80" cy="42.8" r="1.1" fill="#FFF"/>
+              <path d="M62 54Q70 60 78 54" stroke="#2A110B" stroke-width="2.4" stroke-linecap="round"/>
+              <defs>
+                <linearGradient id="crabGrad" x1="70" y1="26" x2="70" y2="72" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#EB4A2B"/>
+                  <stop offset="1" stop-color="#A81B11"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <div class="sticker-title">꽃게한상</div>
+            <div class="sticker-sub">국내산 꽃게로만 | 집게발 없이 맛있는 한입</div>
+            <div class="sticker-phone">07082859229</div>
+          </div>
+
+          <h1 class="hero-headline">
+            국내산 꽃게로만 끓여낸<br/>
+            <span>칼칼하고 시원한</span> 진짜 한상
+          </h1>
+          <p class="hero-desc">
+            먹기 불편한 집게발은 쏙 빼고, 살이 꽉 찬 국내산 꽃게와 신선한 새우·채소를 한 냄비에 가득 담았습니다.
+          </p>
+          <div class="hero-actions">
+            <a href="#menu" class="btn-primary">메뉴 구성 보기</a>
+            <a href="#contact" class="btn-secondary">출시 알림 · 문의</a>
+          </div>
+        </div>
+
+        <div class="hero-photo-wrap">
+          <img src="hero-crab.jpg" alt="국내산 꽃게와 새우가 가득 담긴 칼칼한 꽃게한상 전골" />
+          <div class="photo-badge">🔥 국내산 꽃게 · 집게발 손질 완료</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="story" class="section section-soft">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">BRAND PROMISE</span>
+          <h2 class="section-title">꽃게한상이 고집하는 세 가지</h2>
+        </div>
+        <div class="promise-grid">
+          <article class="promise-card">
+            <div class="promise-icon">🦀</div>
+            <div>
+              <h3>100% 국내산 꽃게</h3>
+              <p>산지에서 엄선한 국내산 꽃게만 사용해 국물이 깊고, 게살의 단맛이 살아 있습니다.</p>
+            </div>
+          </article>
+          <article class="promise-card">
+            <div class="promise-icon">✂️</div>
+            <div>
+              <h3>집게발 없는 편한 한입</h3>
+              <p>딱딱하고 손이 많이 가는 집게발을 미리 손질해 누구나 깔끔하고 편하게 즐길 수 있어요.</p>
+            </div>
+          </article>
+          <article class="promise-card">
+            <div class="promise-icon">🌶️</div>
+            <div>
+              <h3>끓일수록 칼칼한 맛</h3>
+              <p>알배추, 애호박, 양파, 통새우와 비법 양념이 어우러져 밥 한 공기가 금세 비워집니다.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">SIGNATURE MENU</span>
+          <h2 class="section-title">꽃게한상 메뉴 &amp; 즐기는 법</h2>
+        </div>
+
+        <div class="tab-bar" role="tablist">
+          <button class="tab-btn active" data-tab="signature" type="button">대표 한상</button>
+          <button class="tab-btn" data-tab="howto" type="button">맛있게 끓이는 법</button>
+        </div>
+
+        <div id="tab-signature" class="tab-panel active">
+          <div class="menu-grid">
+            <div class="menu-card">
+              <div class="menu-top">
+                <span class="menu-name">칼칼 꽃게한상 전골</span>
+                <span class="menu-tag">대표 메뉴 · 출시 준비중</span>
+              </div>
+              <p class="menu-desc">집게발을 손질한 국내산 꽃게와 탱글한 새우, 알배추·애호박·양파가 어우러진 시그니처 얼큰 꽃게 전골.</p>
+            </div>
+            <div class="menu-card">
+              <div class="menu-top">
+                <span class="menu-name">우동 · 수제비 · 볶음밥 사리</span>
+                <span class="menu-tag">곁들임 추천</span>
+              </div>
+              <p class="menu-desc">진하게 우러난 꽃게 육수에 면 사리를 끓이거나 마지막에 김가루와 함께 볶아 드시면 완벽한 마무리.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="tab-howto" class="tab-panel">
+          <div class="recipe-steps">
+            <div class="recipe-step">
+              <span class="step-num">1</span>
+              <div>
+                <strong>재료와 육수 한 번에</strong>
+                <p class="menu-desc">냄비에 손질 꽃게, 새우, 채소와 비법 육수를 담아 센 불로 올립니다.</p>
+              </div>
+            </div>
+            <div class="recipe-step">
+              <span class="step-num">2</span>
+              <div>
+                <strong>보글보글 중불 8분</strong>
+                <p class="menu-desc">바글바글 끓어오르면 중불로 줄여 게살과 채소의 단맛이 우러나게 둡니다.</p>
+              </div>
+            </div>
+            <div class="recipe-step">
+              <span class="step-num">3</span>
+              <div>
+                <strong>집게발 걱정 없이 한입</strong>
+                <p class="menu-desc">별도 가위질 부담 없이 바로 건져 먹고, 남은 국물엔 사리까지 즐겨보세요.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section section-soft">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">LAUNCHING SOON</span>
+          <h2 class="section-title">출시 소식 및 문의 안내</h2>
+        </div>
+
+        <div class="inquiry-box">
+          <div class="contact-card">
+            <h3 style="font-size: 18px; font-weight: 800;">브랜드 연락처</h3>
+            <div class="contact-row">
+              <span class="contact-label">브랜드명</span>
+              <span class="contact-value">꽃게한상 (EST. 2023)</span>
+            </div>
+            <div class="contact-row">
+              <span class="contact-label">전화 문의</span>
+              <span class="contact-value"><a href="tel:07082859229">070-8285-9229</a></span>
+            </div>
+            <div class="contact-row">
+              <span class="contact-label">핵심 특징</span>
+              <span class="contact-value">국내산 꽃게 · 집게발 손질</span>
+            </div>
+            <a href="tel:07082859229" class="btn-primary" style="margin-top: 8px; width: 100%;">📞 바로 전화 문의하기</a>
+          </div>
+
+          <form id="notifyForm" class="form-stack">
+            <h3 style="font-size: 18px; font-weight: 800;">오픈 알림 &amp; 메모 남기기</h3>
+            <input id="guestName" class="input-field" type="text" placeholder="성함 또는 매장명" required />
+            <input id="guestPhone" class="input-field" type="tel" placeholder="연락처 (예: 010-0000-0000)" required />
+            <button class="btn-secondary" type="submit" style="width: 100%;">출시 알림 신청 저장하기</button>
+            <div id="notifyStatus" class="notify-status" aria-live="polite"></div>
+          </form>
+        </div>
+
+        <div class="edit-prompt-bar">
+          가격, 매장 주소, 메뉴 사진을 더 넣고 싶으신가요?
+          <br/>
+          <a class="edit-prompt-link" href="prompt:꽃게한상 사이트에 메뉴 가격이나 매장 정보를 추가해 줘">지니에게 사이트 수정 요청하기</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    꽃게한상 · EST. 2023 · 국내산 꽃게로만 | 집게발 없이 맛있는 한입 · 문의 070-8285-9229
+  </footer>
+
+  <script>
+    // Menu tabs
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    tabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        tabBtns.forEach((b) => b.classList.toggle('active', b === btn));
+        tabPanels.forEach((p) => p.classList.toggle('active', p.id === 'tab-' + target));
+      });
+    });
+
+    // Save launch notification in localStorage (per-item keys)
+    const form = document.getElementById('notifyForm');
+    const statusEl = document.getElementById('notifyStatus');
+    const savedRaw = localStorage.getItem('kkotge_last_notify');
+    if (savedRaw) {
+      try {
+        const saved = JSON.parse(savedRaw);
+        if (saved && saved.name) {
+          statusEl.textContent = `${saved.name}님 알림 신청이 저장되어 있어요.`;
+        }
+      } catch (e) {}
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('guestName').value.trim();
+      const phone = document.getElementById('guestPhone').value.trim();
+      if (!name || !phone) return;
+      const key = 'kkotge_notify_' + Date.now();
+      const payload = JSON.stringify({ name, phone, at: new Date().toISOString() });
+      localStorage.setItem(key, payload);
+      localStorage.setItem('kkotge_last_notify', payload);
+      statusEl.textContent = `${name}님, 오픈 알림이 저장되었어요!`;
+      form.reset();
+    });
+  </script>
+</body>
+</html>
