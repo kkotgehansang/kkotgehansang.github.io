@@ -53,6 +53,10 @@
       -webkit-text-size-adjust: 100%;
     }
 
+    section[id] {
+      scroll-margin-top: 68px;
+    }
+
     body {
       background: var(--bg);
       color: var(--ink);
@@ -427,6 +431,80 @@
       color: var(--ink-muted);
     }
 
+    /* Yangnyeom Gejang */
+    .yangnyeom-gallery {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .yangnyeom-photo {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      margin: 0;
+    }
+
+    .yangnyeom-photo img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      aspect-ratio: 3 / 4;
+    }
+
+    .yangnyeom-photo.plate img {
+      aspect-ratio: 4 / 3;
+      object-position: center;
+    }
+
+    .yangnyeom-side {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .yangnyeom-note {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .yangnyeom-note h3 {
+      font-family: 'Do Hyeon', 'Jua', sans-serif;
+      font-size: 20px;
+      font-weight: 400;
+      margin-bottom: 6px;
+    }
+
+    .yangnyeom-note p {
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    .yangnyeom-points {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .yangnyeom-points span {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(198, 46, 27, 0.1);
+      color: var(--red);
+    }
+
     /* Interactive Tabs */
     .tab-bar {
       display: flex;
@@ -662,6 +740,15 @@
         grid-template-columns: repeat(2, 1fr);
       }
 
+      .yangnyeom-gallery {
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 18px;
+      }
+
+      .menu-card-wide {
+        grid-column: 1 / -1;
+      }
+
       .recipe-steps {
         grid-template-columns: repeat(3, 1fr);
       }
@@ -692,6 +779,7 @@
       </a>
       <nav class="nav-links" aria-label="주요 메뉴">
         <a href="#story">브랜드 약속</a>
+        <a href="#yangnyeom">양념게장</a>
         <a href="#menu">메뉴 안내</a>
         <a href="#contact">출시·문의</a>
       </nav>
@@ -792,6 +880,37 @@
       </div>
     </section>
 
+    <section id="yangnyeom" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">SIGNATURE · 양념게장</span>
+          <h2 class="section-title">매콤달콤 양념게장 한상</h2>
+        </div>
+
+        <div class="yangnyeom-gallery">
+          <figure class="yangnyeom-photo">
+            <img src="yangnyeom-gejang.jpg" alt="매콤달콤한 양념에 버무린 꽃게 위에 송송 썬 대파와 고소한 깨를 듬뿍 올린 꽃게한상 양념게장" loading="lazy" />
+            <figcaption class="photo-badge">🌶️ 매콤달콤 양념게장</figcaption>
+          </figure>
+
+          <div class="yangnyeom-side">
+            <figure class="yangnyeom-photo plate">
+              <img src="yangnyeom-gejang-plate.jpg" alt="스테인리스 접시에 가득 담긴 꽃게한상 양념게장" loading="lazy" />
+            </figure>
+            <div class="yangnyeom-note">
+              <h3>게살 가득, 양념 가득</h3>
+              <p>통통한 꽃게를 매콤달콤한 양념에 버무리고 송송 썬 대파와 고소한 깨를 듬뿍 올렸습니다. 밥 위에 올려 한입, 김에 싸서 한입 — 자꾸 생각나는 맛입니다.</p>
+              <div class="yangnyeom-points" aria-label="양념게장 특징">
+                <span>매콤달콤 양념</span>
+                <span>송송 썬 대파</span>
+                <span>고소한 깨</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="menu" class="section">
       <div class="container">
         <div class="section-head">
@@ -819,6 +938,13 @@
                 <span class="menu-tag">곁들임 추천</span>
               </div>
               <p class="menu-desc">진하게 우러난 꽃게 육수에 면 사리를 끓이거나 마지막에 김가루와 함께 볶아 드시면 완벽한 마무리.</p>
+            </div>
+            <div class="menu-card menu-card-wide">
+              <div class="menu-top">
+                <span class="menu-name">매콤달콤 양념게장</span>
+                <span class="menu-tag">함께 즐기는 메뉴</span>
+              </div>
+              <p class="menu-desc">통통한 꽃게를 매콤달콤한 양념에 버무려 송송 썬 대파와 고소한 깨를 듬뿍 올린 양념게장. 밥과 김에 곁들여 드시기 좋습니다.</p>
             </div>
           </div>
         </div>
