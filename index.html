@@ -178,90 +178,26 @@
       min-width: 0;
     }
 
-    /* Authentic Sticker Emblem */
-    .sticker-emblem {
+    /* Official Hanji Brand Mark */
+    .brand-mark {
       position: relative;
-      width: 246px;
-      height: 246px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 50% 42%, #FFF9EB 0%, #F5E6C8 100%);
-      border: 9px solid var(--sticker-ring);
+      width: min(100%, 344px);
+      padding: 8px;
+      border-radius: 34px;
+      background: radial-gradient(circle at 50% 38%, #FFF9EB 0%, #F2E1BE 100%);
+      border: 6px solid var(--sticker-ring);
       box-shadow:
         0 14px 32px rgba(68, 28, 12, 0.18),
-        inset 0 0 0 2px #5A3516;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 14px 16px;
-      color: #4A1C10;
+        inset 0 0 0 1.5px #5A3516;
       user-select: none;
     }
 
-    .sticker-top-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+    .brand-mark img {
+      display: block;
       width: 100%;
-      padding: 0 8px;
-      margin-bottom: -6px;
-    }
-
-    .sticker-est {
-      font-family: 'Hahmlet', serif;
-      font-size: 11px;
-      font-weight: 700;
-      line-height: 1.15;
-      color: #8C2518;
-      text-align: center;
-    }
-
-    .sticker-seal {
-      border: 1.8px solid #B52418;
-      border-radius: 4px;
-      padding: 2px 4px;
-      font-family: 'Do Hyeon', 'Jua', sans-serif;
-      font-size: 10px;
-      line-height: 1.1;
-      color: #B52418;
-      background: rgba(255, 255, 255, 0.55);
-      text-align: center;
-    }
-
-    .sticker-crab {
-      width: 110px;
-      height: 68px;
-      margin-top: -12px;
-      margin-bottom: 2px;
-    }
-
-    .sticker-title {
-      font-family: 'Black Han Sans', 'Jua', sans-serif;
-      font-size: 40px;
-      line-height: 1.05;
-      letter-spacing: -0.02em;
-      background: linear-gradient(180deg, #E35D28 0%, #A91D12 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 1.5px 0 rgba(74, 28, 16, 0.25));
-      margin-bottom: 4px;
-    }
-
-    .sticker-sub {
-      font-family: 'Hahmlet', 'Pretendard', serif;
-      font-size: 10.5px;
-      font-weight: 700;
-      color: #5C2818;
-      letter-spacing: -0.02em;
-      margin-bottom: 4px;
-    }
-
-    .sticker-phone {
-      font-family: 'Hahmlet', serif;
-      font-size: 15px;
-      font-weight: 800;
-      color: #6B1D14;
-      letter-spacing: 0.03em;
+      height: auto;
+      border-radius: 24px;
+      border: 1.5px solid rgba(90, 53, 22, 0.32);
     }
 
     .hero-headline {
@@ -732,6 +668,10 @@
         font-size: 36px;
       }
 
+      .brand-mark {
+        width: min(100%, 384px);
+      }
+
       .promise-grid {
         grid-template-columns: repeat(3, 1fr);
       }
@@ -791,41 +731,8 @@
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <div class="sticker-emblem" aria-label="꽃게한상 공식 로고">
-            <div class="sticker-top-row">
-              <div class="sticker-est">EST.<br/>2023</div>
-              <div class="sticker-seal">칼칼<br/>맛</div>
-            </div>
-            <svg class="sticker-crab" viewBox="0 0 140 86" fill="none" aria-hidden="true">
-              <!-- Claws -->
-              <path d="M35 28C22 20 18 8 28 6C34 5 39 11 36 18C41 14 48 16 47 22C46 27 40 29 35 28Z" fill="#C92A1B" stroke="#7A140B" stroke-width="2"/>
-              <path d="M105 28C118 20 122 8 112 6C106 5 101 11 104 18C99 14 92 16 93 22C94 27 100 29 105 28Z" fill="#C92A1B" stroke="#7A140B" stroke-width="2"/>
-              <!-- Legs -->
-              <path d="M40 46L18 40L12 46" stroke="#A61F13" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M40 53L18 54L13 62" stroke="#A61F13" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M44 60L25 66L22 75" stroke="#A61F13" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M100 46L122 40L128 46" stroke="#A61F13" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M100 53L122 54L127 62" stroke="#A61F13" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M96 60L115 66L118 75" stroke="#A61F13" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-              <!-- Shell -->
-              <ellipse cx="70" cy="49" rx="33" ry="23" fill="url(#crabGrad)" stroke="#7A140B" stroke-width="2.2"/>
-              <ellipse cx="70" cy="43" rx="22" ry="10" fill="rgba(255,255,255,0.16)"/>
-              <!-- Eyes & Smile -->
-              <circle cx="59" cy="44" r="3.6" fill="#2A110B"/>
-              <circle cx="58" cy="42.8" r="1.1" fill="#FFF"/>
-              <circle cx="81" cy="44" r="3.6" fill="#2A110B"/>
-              <circle cx="80" cy="42.8" r="1.1" fill="#FFF"/>
-              <path d="M62 54Q70 60 78 54" stroke="#2A110B" stroke-width="2.4" stroke-linecap="round"/>
-              <defs>
-                <linearGradient id="crabGrad" x1="70" y1="26" x2="70" y2="72" gradientUnits="userSpaceOnUse">
-                  <stop stop-color="#EB4A2B"/>
-                  <stop offset="1" stop-color="#A81B11"/>
-                </linearGradient>
-              </defs>
-            </svg>
-            <div class="sticker-title">꽃게한상</div>
-            <div class="sticker-sub">국내산 꽃게로만 | 집게발 없이 맛있는 한입</div>
-            <div class="sticker-phone">07082859229</div>
+          <div class="brand-mark" aria-label="꽃게한상 공식 로고">
+            <img src="brand-mark.jpg" width="1024" height="798" alt="꽃게한상 공식 로고 — 국내산 꽃게로만, 집게발 없이 맛있는 한입" />
           </div>
 
           <h1 class="hero-headline">
